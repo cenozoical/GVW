@@ -1,0 +1,17 @@
+This is the repository for the global variable watcher project.
+
+The goal of this project is writing a Linux shell utility (tracer) that for a specified target program (tracee) and specified global variable keeps track of the read/write operation to the specified variable. Example: tracee --var --exec [-- arg1 ... argN]
+
+For this solution to work, the tracee has to be compiled with debug information (-g flag on gcc). The tracer then utilizes the libdwarf library to read debug information from the tracee executable, reads the ASLR mappings from proc/pid/maps file and using the ptrace library tracks the operations. The solution should work regardless of whether tracee is a position independant executable or not. The solution is also bundled with gtest unit tests.
+
+The solution was built/tested on Ubuntu OS using gcc toolchain ("gcc --version" : "(Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0"). Since the libdwarf is a low-level library building the solution in the used environment is recommended.
+
+This repository also includes an example tracee program (that "features" a race condition). To run the tracer program with an example tracee (as well as google tests) it is enough to run the makefile provided.
+
+Some of the installation commands used:
+
+apt install build-essential
+apt-get install libdwarf-dev
+apt install libelf-dev
+
+Since the Clion was used for this project completion, so some of the packages might have been installed implicitly ( e.g. "cmake --version" command returns "cmake version 4.1.2"). 
